@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **PNGOUT** (File ▸ Export ▸ PNG): the selected objects as a PNG on a
+  transparent background, cropped to the selection and drawn as plotted
+  (black on transparency, plot styles and Plot-off layers respected).
+  Objects selected beforehand are used as they are.
 - **Embedded pictures and tables are shown**: a photo pasted into a drawing, a
   coat of arms, a spreadsheet table or a paragraph used to leave an empty
   hole, on screen and on paper. IngeCAD now draws the picture each of these

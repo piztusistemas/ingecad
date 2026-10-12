@@ -2414,5 +2414,10 @@
   "\"{name}\" is now the current layer.": "\"{name}\" es ahora la capa actual.",
   "{count} object(s) moved to layer \"{name}\".": "{count} objeto(s) trasladado(s) a la capa \"{name}\".",
   "Make Object's Layer Current": "Establecer como actual la capa del objeto",
-  "Change to Current Layer": "Cambiar a la capa actual"
+  "Change to Current Layer": "Cambiar a la capa actual",
+  "PNG (transparent)...": "PNG (transparente)...",
+  "Export to PNG": "Exportar a PNG",
+  "PNG image (*.png)": "Imagen PNG (*.png)",
+  "The selection draws nothing; no image written.": "La selección no dibuja nada; no se ha escrito ninguna imagen.",
+  "{count} object(s) exported to {path} ({width} x {height} px).": "{count} objeto(s) exportado(s) a {path} ({width} x {height} px)."
 }
