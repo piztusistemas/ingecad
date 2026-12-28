@@ -451,7 +451,7 @@ def snap_lineweight(value_mm: float) -> int:
 
 
 def make_current(document, name: str, *, execute, echo) -> bool:
-    """Make ``name`` the current layer, as -LAYER Set and CLAYER do.
+    """Make ``name`` the current layer, as -LAYER Set, CLAYER and LAYMCUR do.
 
     Refuses a layer that does not exist or is frozen; an off layer is
     turned back on first. Returns whether the current layer changed.
@@ -463,6 +463,7 @@ def make_current(document, name: str, *, execute, echo) -> bool:
     if layer.is_frozen():
         echo(tr("Cannot make a frozen layer current."))
         return False
+    name = layer.dxf.name      # as stored: "muros" typed sets "MUROS"
     if not layer.is_on():
         execute([LayerPropertyCommand(name, "on", True)])
     set_current_layer(document, name)

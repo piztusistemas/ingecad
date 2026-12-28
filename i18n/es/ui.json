@@ -2408,5 +2408,11 @@
   "Layers selected: {n}": "Capas seleccionadas: {n}",
   "Objects on the selected layers: {n}": "Objetos en las capas seleccionadas: {n}",
   "None of the selected layers can be purged: they are in use.": "Ninguna de las capas seleccionadas se puede limpiar: están en uso.",
-  "Filter": "Filtro"
+  "Filter": "Filtro",
+  "The selected objects are on several layers.": "Los objetos seleccionados están en varias capas.",
+  "Select object whose layer will become current:": "Designe el objeto cuya capa se convertirá en la actual:",
+  "\"{name}\" is now the current layer.": "\"{name}\" es ahora la capa actual.",
+  "{count} object(s) moved to layer \"{name}\".": "{count} objeto(s) trasladado(s) a la capa \"{name}\".",
+  "Make Object's Layer Current": "Establecer como actual la capa del objeto",
+  "Change to Current Layer": "Cambiar a la capa actual"
 }

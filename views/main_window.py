@@ -1712,6 +1712,10 @@ class MainWindow(DocumentTabsMixin, QMainWindow):
         cmd_item(format_menu, tr("Linetype..."), "LINETYPE")
         layer_tools = format_menu.addMenu(tr("Layer Tools"))
         cmd_item(layer_tools, tr("Layer Walk..."), "LAYWALK", icon=False)
+        cmd_item(layer_tools, tr("Make Object's Layer Current"), "LAYMCUR",
+                 icon=False)
+        cmd_item(layer_tools, tr("Change to Current Layer"), "LAYCUR",
+                 icon=False)
         cmd_item(layer_tools, tr("Layer Isolate"), "LAYISO")
         cmd_item(layer_tools, tr("Layer Unisolate"), "LAYUNISO")
         cmd_item(layer_tools, tr("Layer Off"), "LAYOFF")
@@ -4886,7 +4890,8 @@ class MainWindow(DocumentTabsMixin, QMainWindow):
                      "STRETCH", "BREAK", "JOIN",
                      "CHAMFER", "ARRAY", "ARRAYPATH", "MATCHPROP", "CHPROP",
                      "PEDIT",
-                     "DRAWORDER", "LAYISO", "LAYOFF", "LAYFRZ", "LAYLCK",
+                     "DRAWORDER", "LAYISO", "LAYOFF", "LAYMCUR", "LAYCUR",
+                     "LAYFRZ", "LAYLCK",
                      "LAYULK", "IMAGEATTACH",
                      "TABLE", "PDFATTACH", "IMAGEADJUST", "TRANSPARENCY",
                      "LENGTHEN", "ALIGN", "BOUNDARY", "-BOUNDARY", "DONUT",
