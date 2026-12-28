@@ -33,6 +33,7 @@ datas = [
 # (libiconv included), so they too come alone -- see .github/workflows/
 # build-windows.yml.
 WINDOWS = sys.platform == "win32"
+MACOS = sys.platform == "darwin"
 binaries = []
 for tool in ("dwg2dxf", "dxf2dwg"):
     path = ROOT / "vendor" / "libredwg" / "bin" / (tool + (".exe" if WINDOWS else ""))
@@ -131,6 +132,13 @@ HOST_LIBRARIES = ("libstdc++.so.6", "libgcc_s.so.1",
 a.binaries = [entry for entry in a.binaries
               if Path(entry[0]).name not in HOST_LIBRARIES]
 
+# Windows wants an .ico for the executable, macOS the .icns that
+# packaging/build-macos.sh renders; elsewhere it is ignored
+if MACOS:
+    ICON = str(ROOT / "build" / "macos" / "IngeCAD.icns")
+else:
+    ICON = str(ROOT / "resources" / "icons" / ("ingecad.ico" if WINDOWS else "ingecad.png"))
+
 exe = EXE(
     pyz,
     a.scripts,
@@ -141,8 +149,7 @@ exe = EXE(
     strip=False,
     upx=False,          # upx breaks Qt plugin loading often enough not to risk it
     console=False,      # a GUI app; errors go to the terminal when run from one
-    # Windows wants an .ico for the executable; elsewhere it is ignored
-    icon=str(ROOT / "resources" / "icons" / ("ingecad.ico" if WINDOWS else "ingecad.png")),
+    icon=ICON,
 )
 coll = COLLECT(
     exe,
@@ -164,3 +171,50 @@ for folder in Path(DISTPATH).glob("ingecad/**/plugins"):
         compileall.compile_dir(
             str(folder), quiet=1, stripdir=str(folder.parent),
             invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH)
+
+# build-macos.sh compiles the plugins inside the .app, before signing it.
+if MACOS:
+    sys.path.insert(0, str(ROOT))
+    from core.version import __version__
+
+    _doc_types = [
+        {
+            "CFBundleTypeName": f"{kind} drawing",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [uti],
+            "CFBundleTypeExtensions": [ext],
+        }
+        for kind, ext, uti in (
+            ("DWG", "dwg", "com.autodesk.dwg"),
+            ("DXF", "dxf", "com.autodesk.dxf"),
+        )
+    ]
+    app = BUNDLE(
+        coll,
+        name="IngeCAD.app",
+        icon=ICON,
+        bundle_identifier="org.ingecad.IngeCAD",
+        version=__version__,
+        info_plist={
+            "CFBundleName": "IngeCAD",
+            "CFBundleDisplayName": "IngeCAD",
+            "CFBundleShortVersionString": __version__,
+            "CFBundleVersion": __version__,
+            "NSHighResolutionCapable": True,
+            "LSMinimumSystemVersion": os.environ.get("MACOSX_DEPLOYMENT_TARGET", "14.0"),
+            "CFBundleDocumentTypes": _doc_types,
+            "UTImportedTypeDeclarations": [
+                {
+                    "UTTypeIdentifier": uti,
+                    "UTTypeDescription": f"{kind} drawing",
+                    "UTTypeConformsTo": ["public.data"],
+                    "UTTypeTagSpecification": {"public.filename-extension": [ext]},
+                }
+                for kind, ext, uti in (
+                    ("DWG", "dwg", "com.autodesk.dwg"),
+                    ("DXF", "dxf", "com.autodesk.dxf"),
+                )
+            ],
+        },
+    )

@@ -21,7 +21,7 @@ ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 PATCH="$ROOT/tools/libredwg-patches/current/ingecad-vendor-$VERSION.patch"
 WORK=${LIBREDWG_BUILD_DIR:-$ROOT/build/libredwg}
 DEST="$ROOT/vendor/libredwg/bin"
-JOBS=${JOBS:-$(nproc 2>/dev/null || echo 4)}
+JOBS=${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}
 
 TARBALL="libredwg-$VERSION.tar.xz"
 BASE="https://github.com/LibreDWG/libredwg/releases/download/$VERSION"
@@ -40,10 +40,10 @@ fi
 # pinned hash when one was given, otherwise check against theirs.
 echo "==> checking the tarball"
 if [ -n "$SHA256" ]; then
-    echo "$SHA256  $TARBALL" | sha256sum -c -
+    echo "$SHA256  $TARBALL" | { command -v sha256sum >/dev/null && sha256sum -c - || shasum -a 256 -c -; }
 else
     [ -f dist.sha256 ] || curl -fsSL -o dist.sha256 "$BASE/dist.sha256"
-    grep " $TARBALL\$" dist.sha256 | sha256sum -c -
+    grep " $TARBALL\$" dist.sha256 | { command -v sha256sum >/dev/null && sha256sum -c - || shasum -a 256 -c -; }
 fi
 
 SRC="$WORK/libredwg-$VERSION"

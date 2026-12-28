@@ -8,6 +8,10 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
+if [ "$(uname -s)" = Darwin ]; then
+    # Python's symbols come from the program that loads the library
+    export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-undefined -C link-arg=dynamic_lookup"
+fi
 cargo build --release --offline --locked
 mkdir -p bin
 for lib in libingecad_native.so ingecad_native.dll; do
@@ -18,3 +22,9 @@ for lib in libingecad_native.so ingecad_native.dll; do
         ls -l "bin/$lib"
     fi
 done
+# macOS: the same name as on Linux, the one core/native.py looks for
+if [ -f "$CARGO_TARGET_DIR/release/libingecad_native.dylib" ]; then
+    rm -f bin/libingecad_native.so
+    cp "$CARGO_TARGET_DIR/release/libingecad_native.dylib" bin/libingecad_native.so
+    ls -l bin/libingecad_native.so
+fi
